@@ -1,0 +1,22 @@
+# Environment dan secret
+.env
+.env.*
+!.env.example
+
+# Node.js
+backend/node_modules/
+backend/dist/
+
+# Flutter
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
