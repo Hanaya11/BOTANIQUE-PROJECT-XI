@@ -1,8 +1,12 @@
 import mysql from "mysql2/promise";
 import dotenv from "dotenv";
 import fs from "fs";
+import path from "path";
 
 dotenv.config();
+
+// Menggunakan path absolut yang aman untuk lingkungan serverless Vercel
+const caPath = process.env.DB_SSL_CA || path.join(__dirname, "../../certs/ca.pem");
 
 const db = mysql.createPool({
   host: process.env.DB_HOST,
@@ -12,7 +16,7 @@ const db = mysql.createPool({
   database: process.env.DB_NAME,
 
   ssl: {
-    ca: fs.readFileSync(process.env.DB_SSL_CA || "./certs/ca.pem"),
+    ca: fs.readFileSync(caPath),
     rejectUnauthorized: true,
   },
 
